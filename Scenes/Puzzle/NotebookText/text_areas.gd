@@ -52,6 +52,9 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 	if !text_data || text_data.is_censored():
 		return
 	
+	notebook.last_dragged = text_data
+	notebook.last_area = self
+	
 	# Remove da lista até o jogador soltar o texto na posição correta
 	remove_line(text_data)
 	
@@ -74,7 +77,7 @@ func _get_drag_data(_at_position: Vector2) -> Variant:
 func _can_drop_data(_at_position: Vector2, _data: Variant) -> bool:
 	if TextData:
 		return true
-		
+	
 	return false
 
 ## Após soltar o item, irá adiciona-lô ao espaço que estava sendo arrastado para cima
@@ -84,6 +87,7 @@ func _drop_data(_at_position: Vector2, data: Variant) -> void:
 	if text_data != null:
 		if text_data.is_censored():
 			# cancela o drop se o texto no lugar for censurado
+			add_line(notebook.last_dragged, data)
 			data.text.show()
 			return
 	

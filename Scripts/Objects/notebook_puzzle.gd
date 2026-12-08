@@ -29,6 +29,11 @@ var areas_data: Array[TextData] = [
 var first_time_open:= true
 var correct_lines: Array[int] = []
 
+## Used to re-add the text to the correct_lines array if the player cancels the drag.
+var last_dragged: TextData
+## Used to re-add the text to the correct_lines array if the player cancels the drag.
+var last_area: PuzzleText
+
 const TEXT_REQUIREMENTS := {
 	1: ["trash", "broom"],
 	2: ["broom", "lamp", "sign"],
@@ -40,7 +45,13 @@ func _ready() -> void:
 	#_verify_save_path(save_path)
 	#initialize_texts()
 	pass
-	
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_DRAG_END:
+		## Checks if the dragged text is on the right place.
+		if not is_drag_successful():
+			last_area.add_line(last_dragged, last_area)
+
 func initialize_texts() -> void:
 	for text: PuzzleText in areas_ref:
 		if text.text_data:
